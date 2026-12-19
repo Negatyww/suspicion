@@ -61,6 +61,7 @@ public final class ModuleManager {
         register(new Step());
         register(new InventoryMove());
         register(new NoSlow());
+        register(new Fly());
 
         // Player
         register(new AutoTool());
