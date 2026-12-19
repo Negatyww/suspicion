@@ -1,5 +1,7 @@
 package dev.suspicion.util;
 
+import dev.suspicion.module.client.FriendsList;
+import dev.suspicion.module.client.TargetList;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -20,6 +22,10 @@ public final class TargetUtil {
 
         for (Entity entity : client.world.getOtherEntities(player, searchBox)) {
             if (!(entity instanceof LivingEntity living) || living == player || !living.isAlive()) {
+                continue;
+            }
+            String name = living.getName().getString();
+            if (FriendsList.isFriend(name) || !TargetList.shouldTarget(name)) {
                 continue;
             }
             double distance = player.squaredDistanceTo(living);

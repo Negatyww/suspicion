@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -23,14 +25,14 @@ public class PotionEffects extends Module implements HudElement {
         for (StatusEffectInstance effect : client.player.getStatusEffects()) {
             String name = Text.translatable(effect.getTranslationKey()).getString();
             String text = name + " " + (effect.getAmplifier() + 1) + " (" + effect.getDuration() / 20 + "s)";
-            context.drawTextWithShadow(client.textRenderer, text, x, rowY, 0xFFFFFFFF);
+            Fonts.shadow(context, client.textRenderer, text, x, rowY, 0xFFFFFFFF);
             rowY += 10;
         }
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Potion Effect 9 (999s)");
+        return Fonts.width(client.textRenderer, "Potion Effect 9 (999s)");
     }
 
     @Override

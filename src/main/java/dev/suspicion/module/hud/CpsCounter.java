@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -15,12 +17,12 @@ public class CpsCounter extends Module implements HudElement {
 
     @Override
     public void renderHud(DrawContext context, MinecraftClient client, int x, int y, float tickDelta) {
-        context.drawTextWithShadow(client.textRenderer, "CPS: " + HudStats.cps(), x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, "CPS: " + HudStats.cps(), x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("CPS: 99");
+        return Fonts.width(client.textRenderer, "CPS: 99");
     }
 
     @Override

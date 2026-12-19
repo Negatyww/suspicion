@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.config.Style;
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
@@ -29,8 +31,8 @@ public class Keystrokes extends Module implements HudElement {
                                 int x, int y, int width, int height, String label, boolean pressed) {
         context.fill(x, y, x + width, y + height, pressed ? Style.accent() : 0x99000000);
         border(context, x, y, width, height, pressed ? Style.accent() : 0xFF555555);
-        context.drawTextWithShadow(client.textRenderer, label,
-                x + (width - client.textRenderer.getWidth(label)) / 2,
+        Fonts.shadow(context, client.textRenderer, label,
+                x + (width - Fonts.width(client.textRenderer, label)) / 2,
                 y + (height - 8) / 2,
                 pressed ? 0xFF000000 : 0xFFFFFFFF);
     }

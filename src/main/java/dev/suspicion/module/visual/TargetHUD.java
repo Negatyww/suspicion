@@ -1,5 +1,7 @@
 package dev.suspicion.module.visual;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.config.Style;
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
@@ -39,10 +41,10 @@ public class TargetHUD extends Module implements HudElement {
 
         context.fill(x - 4, y - 4, x + WIDTH + 4, y + 24, 0xA0000000);
         context.fill(x - 4, y - 4, x - 3, y + 24, Style.accent());
-        context.drawTextWithShadow(client.textRenderer, target.getName().getString(), x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, target.getName().getString(), x, y, 0xFFFFFFFF);
         context.fill(x, y + 10, x + WIDTH, y + 14, 0x40FFFFFF);
         context.fill(x, y + 10, x + (int) (WIDTH * ratio), y + 14, Style.accent());
-        context.drawTextWithShadow(client.textRenderer,
+        Fonts.shadow(context, client.textRenderer,
                 String.format("%.1f HP", health), x, y + 15, 0xFF9A9A9A);
     }
 

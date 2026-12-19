@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -25,12 +27,12 @@ public class ConnectionMonitor extends Module implements HudElement {
             server = info == null ? "Local" : info.address;
         }
 
-        context.drawTextWithShadow(client.textRenderer, "Ping: " + ping + "ms | " + server, x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, "Ping: " + ping + "ms | " + server, x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Ping: 999ms | 255.255.255.255:25565");
+        return Fonts.width(client.textRenderer, "Ping: 999ms | 255.255.255.255:25565");
     }
 
     @Override

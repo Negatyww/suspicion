@@ -1,5 +1,7 @@
 package dev.suspicion.module.combat;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -42,12 +44,12 @@ public class ComboCounter extends Module implements HudElement {
         if (combo <= 0) {
             return;
         }
-        context.drawTextWithShadow(client.textRenderer, "Combo: " + combo, x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, "Combo: " + combo, x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Combo: 999");
+        return Fonts.width(client.textRenderer, "Combo: 999");
     }
 
     @Override

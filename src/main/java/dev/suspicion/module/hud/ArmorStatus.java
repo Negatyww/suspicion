@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -33,14 +35,14 @@ public class ArmorStatus extends Module implements HudElement {
             if (stack.isDamageable()) {
                 text += " " + (stack.getMaxDamage() - stack.getDamage());
             }
-            context.drawTextWithShadow(client.textRenderer, text, x, rowY, 0xFFFFFFFF);
+            Fonts.shadow(context, client.textRenderer, text, x, rowY, 0xFFFFFFFF);
             rowY += 10;
         }
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Diamond Chestplate 9999");
+        return Fonts.width(client.textRenderer, "Diamond Chestplate 9999");
     }
 
     @Override

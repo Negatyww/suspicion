@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.config.Style;
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
@@ -32,7 +34,7 @@ public class ArrayListModule extends Module implements HudElement {
 
         int rowY = y;
         for (Module module : shown) {
-            context.drawTextWithShadow(client.textRenderer, module.getName(), x, rowY, 0xFFFFFFFF);
+            Fonts.shadow(context, client.textRenderer, module.getName(), x, rowY, 0xFFFFFFFF);
             rowY += 10;
         }
     }
@@ -61,7 +63,7 @@ public class ArrayListModule extends Module implements HudElement {
     private static int maxWidth(MinecraftClient client, List<Module> modules) {
         int width = 0;
         for (Module module : modules) {
-            width = Math.max(width, client.textRenderer.getWidth(module.getName()));
+            width = Math.max(width, Fonts.width(client.textRenderer, module.getName()));
         }
         return width;
     }

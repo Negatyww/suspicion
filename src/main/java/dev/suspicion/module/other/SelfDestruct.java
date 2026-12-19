@@ -9,12 +9,15 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 
 public class SelfDestruct extends Module {
+    public static boolean controlsHidden;
+
     public SelfDestruct() {
         super("SelfDestruct", Category.CLIENT);
     }
 
     @Override
     protected void onEnable() {
+        controlsHidden = true;
         for (Module module : ModuleManager.INSTANCE.getModules()) {
             if (module != this) {
                 module.setEnabled(false);

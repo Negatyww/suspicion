@@ -14,7 +14,7 @@ public final class Style {
             0xFFFF66CC
     };
 
-    private static int index = 0;
+    private static int index = 8;
 
     private Style() {
     }

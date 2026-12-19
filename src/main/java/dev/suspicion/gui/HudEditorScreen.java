@@ -1,5 +1,7 @@
 package dev.suspicion.gui;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.config.Style;
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Module;
@@ -40,7 +42,7 @@ public class HudEditorScreen extends Screen {
         }
 
         String hint = "Drag elements with the mouse   |   ESC - done";
-        context.drawTextWithShadow(textRenderer, hint, 8, height - 20, GRAY);
+        Fonts.shadow(context, textRenderer, hint, 8, height - 20, GRAY);
     }
 
     private static void outline(DrawContext context, int x, int y, int width, int height) {

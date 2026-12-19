@@ -5,6 +5,7 @@ import dev.suspicion.gui.Hud;
 import dev.suspicion.gui.SuspicionScreen;
 import dev.suspicion.module.Module;
 import dev.suspicion.module.ModuleManager;
+import dev.suspicion.module.other.SelfDestruct;
 import dev.suspicion.render.VisualRenderer;
 import dev.suspicion.util.HudStats;
 import dev.suspicion.util.NotificationManager;
@@ -37,7 +38,7 @@ public class SuspicionClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (MENU_KEY.wasPressed()) {
-                if (client.currentScreen == null) {
+                if (!SelfDestruct.controlsHidden && client.currentScreen == null) {
                     client.setScreen(new SuspicionScreen());
                 }
             }

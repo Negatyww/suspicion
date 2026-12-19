@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -14,12 +16,12 @@ public class FpsCounter extends Module implements HudElement {
 
     @Override
     public void renderHud(DrawContext context, MinecraftClient client, int x, int y, float tickDelta) {
-        context.drawTextWithShadow(client.textRenderer, "FPS: " + client.getCurrentFps(), x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, "FPS: " + client.getCurrentFps(), x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("FPS: 999");
+        return Fonts.width(client.textRenderer, "FPS: 999");
     }
 
     @Override

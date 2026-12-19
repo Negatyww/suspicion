@@ -11,6 +11,7 @@ import dev.suspicion.module.ModuleManager;
 import dev.suspicion.setting.BooleanSetting;
 import dev.suspicion.setting.DoubleSetting;
 import dev.suspicion.setting.Setting;
+import dev.suspicion.setting.StringSetting;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -43,6 +44,8 @@ public final class ConfigManager {
                     settingsJson.addProperty(setting.getName(), bool);
                 } else if (value instanceof Double number) {
                     settingsJson.addProperty(setting.getName(), number);
+                } else if (value instanceof String text) {
+                    settingsJson.addProperty(setting.getName(), text);
                 }
             }
             moduleJson.add("settings", settingsJson);
@@ -95,6 +98,8 @@ public final class ConfigManager {
                             bool.setValue(element.getAsBoolean());
                         } else if (setting instanceof DoubleSetting number) {
                             number.setValue(element.getAsDouble());
+                        } else if (setting instanceof StringSetting text) {
+                            text.setValue(element.getAsString());
                         }
                     }
                 }

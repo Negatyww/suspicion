@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -15,7 +17,7 @@ public class PingDisplay extends Module implements HudElement {
 
     @Override
     public void renderHud(DrawContext context, MinecraftClient client, int x, int y, float tickDelta) {
-        context.drawTextWithShadow(client.textRenderer, "Ping: " + ping(client) + "ms", x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, "Ping: " + ping(client) + "ms", x, y, 0xFFFFFFFF);
     }
 
     private static int ping(MinecraftClient client) {
@@ -28,7 +30,7 @@ public class PingDisplay extends Module implements HudElement {
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Ping: 9999ms");
+        return Fonts.width(client.textRenderer, "Ping: 9999ms");
     }
 
     @Override

@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -18,12 +20,12 @@ public class SessionInfo extends Module implements HudElement {
     public void renderHud(DrawContext context, MinecraftClient client, int x, int y, float tickDelta) {
         long elapsed = (System.currentTimeMillis() - START) / 1000L;
         String text = String.format("Session: %02d:%02d", elapsed / 60, elapsed % 60);
-        context.drawTextWithShadow(client.textRenderer, text, x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, text, x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("Session: 999:59");
+        return Fonts.width(client.textRenderer, "Session: 999:59");
     }
 
     @Override

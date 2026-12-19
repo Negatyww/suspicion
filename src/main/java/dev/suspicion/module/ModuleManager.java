@@ -59,6 +59,7 @@ public final class ModuleManager {
         register(new Spider());
         register(new Jesus());
         register(new Step());
+        register(new InventoryMove());
 
         // Player
         register(new AutoTool());
@@ -69,10 +70,13 @@ public final class ModuleManager {
         register(new ChestStealer());
         register(new AutoSoup());
         register(new FastBreak());
+        register(new InventoryCleaner());
 
         // World
         register(new FullBright());
         register(new XRay());
+        register(new Search());
+        register(new Scaffold());
 
         // HUD
         register(new Watermark());
@@ -86,11 +90,17 @@ public final class ModuleManager {
         register(new ArmorStatus());
         register(new SessionInfo());
         register(new ConnectionMonitor());
+        register(new LagDiagnostics());
+        register(new ProtocolDiagnostics());
 
         // Client
         register(new SelfDestruct());
         register(new HudEditor());
         register(new Notifications());
+        register(new NickProtect());
+        register(new GuiSettings());
+        register(new FriendsList());
+        register(new TargetList());
     }
 
     public void register(Module module) {

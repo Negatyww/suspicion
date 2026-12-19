@@ -11,6 +11,7 @@ import dev.suspicion.module.visual.NameTags;
 import dev.suspicion.module.visual.PlayerESP;
 import dev.suspicion.module.visual.StorageESP;
 import dev.suspicion.module.visual.Tracers;
+import dev.suspicion.module.world.Search;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
@@ -122,6 +123,13 @@ public final class VisualRenderer {
             if (storageEsp != null && storageEsp.isEnabled()) {
                 for (BlockPos pos : storageEsp.getPositions()) {
                     WorldRenderer.drawBox(matrices, lines, boxAt(pos), 0.7f, 0.7f, 0.7f, 1.0f);
+                }
+            }
+
+            Search search = ModuleManager.INSTANCE.get(Search.class);
+            if (search != null && search.isEnabled()) {
+                for (BlockPos pos : search.getPositions()) {
+                    WorldRenderer.drawBox(matrices, lines, boxAt(pos), 0.4f, 0.9f, 1.0f, 1.0f);
                 }
             }
 

@@ -8,10 +8,16 @@
     "BlockStateMixin",
     "BreakSpeedMixin",
     "ClientPlayerInteractionManagerMixin",
+    "ControlsListWidgetMixin",
     "EntityMixin",
+    "GameMenuScreenMixin",
     "GameRendererMixin",
+    "KeyBindingEntryAccessor",
     "MinecraftClientMixin",
-    "RenderTickCounterMixin"
+    "ParentElementMixin",
+    "PlayerListHudMixin",
+    "RenderTickCounterMixin",
+    "TextRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

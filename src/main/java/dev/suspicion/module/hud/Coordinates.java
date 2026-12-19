@@ -1,5 +1,7 @@
 package dev.suspicion.module.hud;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Category;
 import dev.suspicion.module.Module;
@@ -23,12 +25,12 @@ public class Coordinates extends Module implements HudElement {
         }
         String text = String.format(Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
                 player.getX(), player.getY(), player.getZ());
-        context.drawTextWithShadow(client.textRenderer, text, x, y, 0xFFFFFFFF);
+        Fonts.shadow(context, client.textRenderer, text, x, y, 0xFFFFFFFF);
     }
 
     @Override
     public int hudWidth(MinecraftClient client) {
-        return client.textRenderer.getWidth("XYZ: -9999.9 / -999.9 / -9999.9");
+        return Fonts.width(client.textRenderer, "XYZ: -9999.9 / -999.9 / -9999.9");
     }
 
     @Override

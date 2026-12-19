@@ -1,5 +1,7 @@
 package dev.suspicion.gui;
 
+import dev.suspicion.util.Fonts;
+
 import dev.suspicion.hud.HudElement;
 import dev.suspicion.module.Module;
 import dev.suspicion.module.ModuleManager;
@@ -83,7 +85,7 @@ public final class Hud {
             context.fill(x2 - 1, y1, x2, y2, 0xFFFFFFFF);
 
             String label = player.getName().getString() + " " + (int) distance + "m";
-            context.drawTextWithShadow(client.textRenderer, label, x1, y1 - 10, 0xFFFFFFFF);
+            Fonts.shadow(context, client.textRenderer, label, x1, y1 - 10, 0xFFFFFFFF);
         }
     }
 }
