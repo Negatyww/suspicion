@@ -1,5 +1,6 @@
 package dev.suspicion.mixin;
 
+import dev.suspicion.module.world.CaveFinder;
 import dev.suspicion.module.world.XRay;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockRenderType;
@@ -13,11 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BlockStateMixin {
     @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
     private void suspicion$xray(CallbackInfoReturnable<BlockRenderType> cir) {
-        if (!XRay.active()) {
+        boolean xray = XRay.active();
+        boolean caveFinder = CaveFinder.active();
+        if (!xray && !caveFinder) {
             return;
         }
         BlockState state = (BlockState) (Object) this;
-        if (!XRay.isVisible(state)) {
+        boolean visible = xray ? XRay.isVisible(state) : CaveFinder.isVisible(state);
+        if (!visible) {
             cir.setReturnValue(BlockRenderType.INVISIBLE);
         }
     }

@@ -17,10 +17,15 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
 
 public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("suspicion.json");
+    private static final Path PROFILE_DIR = FabricLoader.getInstance().getConfigDir().resolve("suspicion-profiles");
 
     private ConfigManager() {
     }
@@ -53,62 +58,109 @@ public final class ConfigManager {
         }
         root.add("modules", modulesJson);
 
+        write(PATH, root);
+    }
+
+    private static void write(Path path, JsonObject root) {
         try {
-            Files.createDirectories(PATH.getParent());
-            Files.writeString(PATH, GSON.toJson(root));
+            Files.createDirectories(path.getParent());
+            Files.writeString(path, GSON.toJson(root));
         } catch (IOException exception) {
             SuspicionMod.LOGGER.error("Nie udalo sie zapisac konfiguracji", exception);
         }
     }
 
     public static void load() {
-        if (!Files.exists(PATH)) {
+        loadFrom(PATH);
+    }
+
+    public static void loadFrom(Path path) {
+        if (!Files.exists(path)) {
             return;
         }
         try {
-            JsonObject root = JsonParser.parseString(Files.readString(PATH)).getAsJsonObject();
-            if (root.has("accent")) {
-                Style.setIndex(root.get("accent").getAsInt());
-            }
-            if (!root.has("modules")) {
-                return;
-            }
-
-            JsonObject modulesJson = root.getAsJsonObject("modules");
-            for (Module module : ModuleManager.INSTANCE.getModules()) {
-                if (!modulesJson.has(module.getName())) {
-                    continue;
-                }
-                JsonObject moduleJson = modulesJson.getAsJsonObject(module.getName());
-
-                if (moduleJson.has("bind")) {
-                    module.setKeyBind(moduleJson.get("bind").getAsInt());
-                }
-                if (moduleJson.has("hudX") && moduleJson.has("hudY")) {
-                    module.setHudPosition(moduleJson.get("hudX").getAsInt(), moduleJson.get("hudY").getAsInt());
-                }
-                if (moduleJson.has("settings")) {
-                    JsonObject settingsJson = moduleJson.getAsJsonObject("settings");
-                    for (Setting<?> setting : module.getSettings()) {
-                        if (!settingsJson.has(setting.getName())) {
-                            continue;
-                        }
-                        JsonElement element = settingsJson.get(setting.getName());
-                        if (setting instanceof BooleanSetting bool) {
-                            bool.setValue(element.getAsBoolean());
-                        } else if (setting instanceof DoubleSetting number) {
-                            number.setValue(element.getAsDouble());
-                        } else if (setting instanceof StringSetting text) {
-                            text.setValue(element.getAsString());
-                        }
-                    }
-                }
-                if (moduleJson.has("enabled")) {
-                    module.setEnabled(moduleJson.get("enabled").getAsBoolean());
-                }
-            }
+            apply(JsonParser.parseString(Files.readString(path)).getAsJsonObject());
         } catch (Exception exception) {
             SuspicionMod.LOGGER.error("Nie udalo sie wczytac konfiguracji", exception);
         }
+    }
+
+    private static void apply(JsonObject root) {
+        if (root.has("accent")) {
+            Style.setIndex(root.get("accent").getAsInt());
+        }
+        if (!root.has("modules")) {
+            return;
+        }
+
+        JsonObject modulesJson = root.getAsJsonObject("modules");
+        for (Module module : ModuleManager.INSTANCE.getModules()) {
+            if (!modulesJson.has(module.getName())) {
+                continue;
+            }
+            JsonObject moduleJson = modulesJson.getAsJsonObject(module.getName());
+
+            if (moduleJson.has("bind")) {
+                module.setKeyBind(moduleJson.get("bind").getAsInt());
+            }
+            if (moduleJson.has("hudX") && moduleJson.has("hudY")) {
+                module.setHudPosition(moduleJson.get("hudX").getAsInt(), moduleJson.get("hudY").getAsInt());
+            }
+            if (moduleJson.has("settings")) {
+                JsonObject settingsJson = moduleJson.getAsJsonObject("settings");
+                for (Setting<?> setting : module.getSettings()) {
+                    if (!settingsJson.has(setting.getName())) {
+                        continue;
+                    }
+                    JsonElement element = settingsJson.get(setting.getName());
+                    if (setting instanceof BooleanSetting bool) {
+                        bool.setValue(element.getAsBoolean());
+                    } else if (setting instanceof DoubleSetting number) {
+                        number.setValue(element.getAsDouble());
+                    } else if (setting instanceof StringSetting text) {
+                        text.setValue(element.getAsString());
+                    }
+                }
+            }
+            if (moduleJson.has("enabled")) {
+                module.setEnabled(moduleJson.get("enabled").getAsBoolean());
+            }
+        }
+    }
+
+    public static boolean saveProfile(String name) {
+        save();
+        try {
+            Files.createDirectories(PROFILE_DIR);
+            Files.copy(PATH, PROFILE_DIR.resolve(name + ".json"), StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } catch (IOException exception) {
+            SuspicionMod.LOGGER.error("Nie udalo sie zapisac profilu", exception);
+            return false;
+        }
+    }
+
+    public static boolean loadProfile(String name) {
+        Path profile = PROFILE_DIR.resolve(name + ".json");
+        if (!Files.exists(profile)) {
+            return false;
+        }
+        loadFrom(profile);
+        return true;
+    }
+
+    public static List<String> listProfiles() {
+        List<String> names = new ArrayList<>();
+        if (!Files.isDirectory(PROFILE_DIR)) {
+            return names;
+        }
+        try (Stream<Path> stream = Files.list(PROFILE_DIR)) {
+            stream.filter(path -> path.getFileName().toString().endsWith(".json"))
+                    .sorted()
+                    .forEach(path -> names.add(path.getFileName().toString().replace(".json", "")));
+        } catch (IOException exception) {
+            SuspicionMod.LOGGER.error("Nie udalo sie wylistowac profili", exception);
+        }
+        return names;
     }
 }

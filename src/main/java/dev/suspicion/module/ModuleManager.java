@@ -60,6 +60,7 @@ public final class ModuleManager {
         register(new Jesus());
         register(new Step());
         register(new InventoryMove());
+        register(new NoSlow());
 
         // Player
         register(new AutoTool());
@@ -77,6 +78,9 @@ public final class ModuleManager {
         register(new XRay());
         register(new Search());
         register(new Scaffold());
+        register(new CaveFinder());
+        register(new Freecam());
+        register(new Waypoints());
 
         // HUD
         register(new Watermark());

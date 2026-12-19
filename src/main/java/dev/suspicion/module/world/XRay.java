@@ -21,7 +21,7 @@ public class XRay extends Module {
         reloadChunks();
     }
 
-    private static void reloadChunks() {
+    public static void reloadChunks() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.worldRenderer != null) {
             client.worldRenderer.reload();

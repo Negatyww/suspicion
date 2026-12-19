@@ -12,6 +12,7 @@ import dev.suspicion.module.visual.PlayerESP;
 import dev.suspicion.module.visual.StorageESP;
 import dev.suspicion.module.visual.Tracers;
 import dev.suspicion.module.world.Search;
+import dev.suspicion.module.world.Waypoints;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
@@ -133,6 +134,16 @@ public final class VisualRenderer {
                 }
             }
 
+            Waypoints waypoints = ModuleManager.INSTANCE.get(Waypoints.class);
+            if (waypoints != null && waypoints.isEnabled()) {
+                for (Waypoints.Waypoint waypoint : waypoints.getWaypoints()) {
+                    WorldRenderer.drawBox(matrices, lines,
+                            boxAt(BlockPos.ofFloored(waypoint.pos())), 0.6f, 0.6f, 1.0f, 1.0f);
+                    drawLine(lines, matrices, waypoint.pos().add(0.0, -2.0, 0.0),
+                            waypoint.pos().add(0.0, 4.0, 0.0), 0.6f, 0.6f, 1.0f, 1.0f);
+                }
+            }
+
             consumers.draw(RenderLayer.getLines());
         }
 
@@ -154,7 +165,6 @@ public final class VisualRenderer {
         }
 
         if (nameTags != null && nameTags.isEnabled()) {
-            TextRenderer textRenderer = client.textRenderer;
             for (Entity entity : client.world.getEntities()) {
                 if (!(entity instanceof LivingEntity living) || living == client.player) {
                     continue;
@@ -164,17 +174,16 @@ public final class VisualRenderer {
                 }
                 Vec3d pos = living.getLerpedPos(context.tickDelta())
                         .add(0.0, living.getHeight() + 0.5, 0.0);
+                drawWorldText(client, consumers, matrices, camPos, pos, living.getName().getString());
+            }
+            consumers.draw();
+        }
 
-                matrices.push();
-                matrices.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z);
-                matrices.multiply(context.camera().getRotation());
-                matrices.scale(-0.025f, -0.025f, 0.025f);
-
-                String name = living.getName().getString();
-                textRenderer.draw(name, -textRenderer.getWidth(name) / 2.0f, 0.0f, 0xFFFFFFFF, false,
-                        matrices.peek().getPositionMatrix(), consumers,
-                        TextRenderer.TextLayerType.SEE_THROUGH, 0x55000000, 0xF000F0);
-                matrices.pop();
+        Waypoints waypointNames = ModuleManager.INSTANCE.get(Waypoints.class);
+        if (waypointNames != null && waypointNames.isEnabled()) {
+            for (Waypoints.Waypoint waypoint : waypointNames.getWaypoints()) {
+                drawWorldText(client, consumers, matrices, camPos,
+                        waypoint.pos().add(0.0, 1.2, 0.0), waypoint.name());
             }
             consumers.draw();
         }
@@ -187,6 +196,19 @@ public final class VisualRenderer {
     private static Box boxAt(BlockPos pos) {
         return new Box(pos.getX(), pos.getY(), pos.getZ(),
                 pos.getX() + 1.0, pos.getY() + 1.0, pos.getZ() + 1.0);
+    }
+
+    private static void drawWorldText(MinecraftClient client, VertexConsumerProvider.Immediate consumers,
+                                      MatrixStack matrices, Vec3d camPos, Vec3d pos, String text) {
+        TextRenderer textRenderer = client.textRenderer;
+        matrices.push();
+        matrices.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z);
+        matrices.multiply(client.gameRenderer.getCamera().getRotation());
+        matrices.scale(-0.025f, -0.025f, 0.025f);
+        textRenderer.draw(text, -textRenderer.getWidth(text) / 2.0f, 0.0f, 0xFFFFFFFF, false,
+                matrices.peek().getPositionMatrix(), consumers,
+                TextRenderer.TextLayerType.SEE_THROUGH, 0x55000000, 0xF000F0);
+        matrices.pop();
     }
 
     private static void drawLine(VertexConsumer vertices, MatrixStack matrices,

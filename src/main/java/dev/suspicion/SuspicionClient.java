@@ -1,5 +1,6 @@
 package dev.suspicion;
 
+import dev.suspicion.command.SuspicionCommand;
 import dev.suspicion.config.ConfigManager;
 import dev.suspicion.gui.Hud;
 import dev.suspicion.gui.SuspicionScreen;
@@ -50,6 +51,7 @@ public class SuspicionClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register(Hud::render);
         VisualRenderer.register();
+        SuspicionCommand.register();
     }
 
     private static void handleModuleBinds(MinecraftClient client) {
