@@ -58,7 +58,15 @@ Designed to keep things simple, organized and easy to configure.
 
 ## Screenshots & Showcase
 
-Visit the [official website](https://negatyww.github.io/suspicion/) to see SUSPICION in action.
+<div align="center">
+
+![SUSPICION Gameplay Preview](gameplay.gif)
+
+*Live gameplay preview of SUSPICION.*
+
+Visit the [official website](https://negatyww.github.io/suspicion/) to see more.
+
+</div>
 
 ## Disclaimer
 
